@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.GPSApp" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/geo_purple</item>
+        <item name="colorPrimaryContainer">@color/geo_purple_end</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/geo_green</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/geo_bg_surface</item>
+        <item name="colorOnSurface">@color/geo_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/geo_text_secondary</item>
+        <item name="colorOutline">@color/geo_border</item>
+        <item name="colorOutlineVariant">@color/geo_border</item>
+        <item name="android:colorBackground">@color/geo_bg_primary</item>
+        <item name="android:statusBarColor">@color/geo_bg_primary</item>
+        <item name="android:navigationBarColor">@color/geo_bg_primary</item>
+        <item name="android:windowBackground">@color/geo_bg_primary</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+</resources>

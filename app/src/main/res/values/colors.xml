@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- GeoLynk brand palette -->
+    <color name="geo_bg_primary">#0B0E17</color>
+    <color name="geo_bg_surface">#151928</color>
+    <color name="geo_bg_elevated">#1A1F2E</color>
+    <color name="geo_border">#232942</color>
+    <color name="geo_purple">#7C3AED</color>
+    <color name="geo_purple_end">#9333EA</color>
+    <color name="geo_purple_soft">#337C3AED</color>
+    <color name="geo_purple_pulse">#557C3AED</color>
+    <color name="geo_green">#10B981</color>
+    <color name="geo_green_soft">#3310B981</color>
+    <color name="geo_text_primary">#FFFFFF</color>
+    <color name="geo_text_secondary">#94A3B8</color>
+    <color name="geo_text_muted">#64748B</color>
+    <color name="geo_map_land">#12151F</color>
+    <color name="geo_map_road">#1E2438</color>
+    <color name="geo_map_road_major">#2A3148</color>
+    <color name="geo_map_water">#0F172A</color>
+    <color name="geo_map_park">#14201A</color>
+    <color name="geo_slider_track">#2A3148</color>
+    <color name="geo_nav_inactive">#64748B</color>
+</resources>
