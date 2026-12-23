@@ -2,24 +2,38 @@
 
 Plot a location and observe boundary transitions through Android geofencing.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/geolynk-android-app/releases/tag/debug-1) &middot; [Build instructions](#build-and-install) &middot; [End-to-end verification](#end-to-end-verification)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/geolynk-geofence-tracker-android/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
 A geofence is a virtual boundary around coordinates. Entry and exit events depend on location services and background permissions.
 
 ```mermaid
-flowchart TD
-    A["Map and permissions"] -->|User Input / Trigger| B["LocationHelper and GeofenceManager"]
-    B -->|Validation & Processing| C["GeofenceReceiver"]
-    C -->|Persistence / System Output| D["Map updates and notifications"]
-    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef core fill:#f1f5f9,stroke:#475569,color:#0f172a
-    classDef result fill:#ccfbf1,stroke:#0f766e,color:#134e4a
-    class A input
-    class B,C core
-    class D result
+flowchart LR
+    subgraph UI["Presentation Layer"]
+        Map["MapView & Telemetry"]
+        Act["Quick Actions & Geofence UI"]
+    end
+    subgraph Loc["Location & Geofencing"]
+        LH["LocationHelper (FusedLocation)"]
+        GM["GeofenceManager"]
+        GR["GeofenceReceiver"]
+    end
+    subgraph Sys["Alerts"]
+        Notif["NotificationCompat Channel"]
+    end
+    Act --> LH --> Map
+    Act --> GM -->|Boundary Cross| GR --> Notif
 ```
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Language** | Kotlin |
+| **UI Framework** | XML + Material Components + MapView |
+| **Core APIs & Libraries** | FusedLocationProviderClient, GeofencingClient, BroadcastReceiver, NotificationCompat |
+| **Build System** | Gradle Kotlin DSL + JDK 21 |
 
 ## Annotated UI Walkthrough
 
@@ -36,22 +50,22 @@ Each numbered red circle highlights the interactive component and its role in th
 | **4** | Start Tracking | Starts or stops continuous FusedLocationProvider updates. |
 
 
-## Build and install
+## Build and Install
 
-Use JDK 21, Android Studio and an Android SDK. Install the SDK platform listed below, accept its licenses and set ANDROID_HOME. Gradle downloads dependencies on the first build. No API key is required for the default build.
+Use **JDK 21**, Android Studio, and an Android SDK with the target platform installed. Gradle downloads dependencies automatically on the first build, and no API key is required for the default build.
 
 | Module | Application ID | Minimum API | Compile API | Source |
 |---|---|---|---|---|
-| app | `com.yesh.gpsapp` | 24 | 36.1 | [Kotlin](app/src/main/java) |
+| `app` | `com.yesh.gpsapp` | 24 | 36.1 | [Kotlin](app/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/geolynk-android-app.git
-cd geolynk-android-app
+git clone https://github.com/YeshwanthRajSelvaraj/geolynk-geofence-tracker-android.git
+cd geolynk-geofence-tracker-android
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-On Windows use `gradlew.bat` instead of `./gradlew`. Connect one test device or boot an emulator before running adb. Locally generated debug keys can differ from the release key. Uninstalling a mismatched build removes its local data.
+On Windows, use `gradlew.bat` instead of `./gradlew`. Connect a physical device or boot an emulator before running `adb`.
 
 ## End-to-End Verification
 
@@ -59,6 +73,8 @@ Supply a test GPS point, place a boundary and move across it using emulator cont
 
 ### Verification Checklist
 
-Record the Android API level, granted permissions, test inputs, expected result, and observed result. Repeat after restarting the activity to confirm state persistence. Distinguish a denied permission or unavailable sensor from a logic error. Gradle reports `NO-SOURCE` when a module has no unit tests.
+- Record the Android API level, granted runtime permissions, test inputs, expected outcome, and observed behavior.
+- Restart the activity or process to confirm state persistence where applicable.
+- Distinguish denied permissions or unavailable emulator sensors from application logic errors.
 
 Debug builds are provided for local testing and verification.
